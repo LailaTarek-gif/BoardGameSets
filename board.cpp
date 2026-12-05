@@ -3,62 +3,7 @@
 #include "BoardGame_Framework.h"
 using namespace std;
 
-class Move {
-private:
-	int x;
-	int y;
-	int symbol;
-	bool has_origin;
-	int origin_x;
-	int origin_y;
-
-
-public:
-	Move(int row, int col, int number) {
-		x = row;
-		y = col;
-		symbol = number;
-		has_origin = false;
-		origin_x = -1;
-		origin_y = -1;
-	}
-
-
-	Move(int row, int col, int number, int fromRow, int fromCol) {
-		x = row;
-		y = col;
-		symbol = number;
-		has_origin = true;
-		origin_x = fromRow;
-		origin_y = fromCol;
-	}
-	int get_x() const { return x; }
-	int get_y() const { return y; }
-	int get_symbol() const { return symbol; }
-	bool get_has_origin() const { return has_origin; }
-	int get_origin_x() const { return origin_x; }
-	int get_origin_y() const { return origin_y; }
-
-
-	class Board {
-	public:
-		virtual ~Board() {}
-
-		virtual bool update_board(const Move& move) = 0;
-		virtual bool is_win(int player) const = 0;
-		virtual bool is_draw(int player) const = 0;
-
-		bool is_lose(int player) const {
-			int other = (player == 1) ? 2 : 1;
-			return is_win(other);
-
-
-			virtual vector<Move> get_valid_moves(int player) const = 0;
-			virtual vector<vector<int>> get_display_matrix() const = 0;
-		};
-
-
-		class NumberBoard : public Board {
+class NumberBoard : public Board {
 		private:
 			int grid[3][3];
 			bool used[10];
