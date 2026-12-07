@@ -2,7 +2,8 @@
 #define BoardGame_Framework_h
 
 #include <vector>
-
+#include "Num_Move.h"
+#include "BoardGame_Framework.h"
 
 class Board {
 private:
@@ -14,7 +15,7 @@ private:
     int origin_y;
 
 public:
-    Move(int row, int col, int number) {
+   Move (int row, int col, int number) {
         x = row;
         y = col;
         symbol = number;

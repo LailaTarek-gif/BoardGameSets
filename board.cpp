@@ -1,6 +1,9 @@
 #include <iostream>
 #include <vector>
 #include "BoardGame_Framework.h"
+#include "Player.h"
+#include "Num_Move.h"
+#include "board.h"
 using namespace std;
 
 class NumberBoard : public Board {
@@ -32,7 +35,7 @@ class NumberBoard : public Board {
 			}
 
 		public:
-			NumericalBoard() {
+			void NumericalBoard() {
 				for (int r = 0; r < 3; r++) {
 					for (int c = 0; c < 3; c++) {
 						grid[r][c] = 0;
@@ -104,19 +107,19 @@ class NumberBoard : public Board {
 		};
 
 		void print_matrix(const vector<vector<int>>& matrix) {
-			cout << " 0   1  2\n";
+			std::cout << " 0   1  2\n";
 			for (int r = 0; r < 3; r++) {
-				cout << r << "   ";
+				std::cout << r << "   ";
 				for (int c = 0; c < 3; c++) {
-					if (m[r][c] == 0) cout << ".   ";
-					else cout << m[r][c] << "   ";
+					if (matrix[r][c] == 0) std::cout << ".   ";
+					else std::cout << matrix[r][c] << "   ";
 				}
-				cout << "\n";
+				std::cout << "\n";
 			}
-			cout << endl;
+			std::cout << endl;
 		}
 
-		void try_move(Board* board, int row, int col, int number) {
+		void try_move(NumberBoard* board, int row, int col, int number) {
 			bool ok = board->update_board((row, col, number));
 			cout << "place " number << "at (" << row << "," << col << "):"
 				<< (ok ? "accpted" : "REJECTED") << endl;
