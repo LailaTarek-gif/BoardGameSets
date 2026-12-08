@@ -141,12 +141,22 @@
   <ItemGroup>
     <ClCompile Include="board.cpp" />
     <ClCompile Include="BoardGameSets.cpp" />
-    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="infiniteboard.cpp" />
+    <ClCompile Include="InfinityUI.cpp" />
+    <ClCompile Include="move.cpp" />
+    <ClCompile Include="NumericalUI.cpp" />
+    <ClCompile Include="NumPlayer.cpp" />
+    <ClCompile Include="NumXO.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="board.h" />
     <ClInclude Include="BoardGame_Framework.h" />
-    <ClInclude Include="Player.h" />
+    <ClInclude Include="infiniteboard.h" />
+    <ClInclude Include="InfinityUI.h" />
+    <ClInclude Include="Infinity_Move.h" />
+    <ClInclude Include="NumericalUI.h" />
+    <ClInclude Include="NumPlayer.h" />
+    <ClInclude Include="Num_Move.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

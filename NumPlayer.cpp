@@ -4,11 +4,14 @@
 #include <algorithm>
 #include <random>
 #include <optional>
+#include "NumPlayer.h"
+#include "Num_Move.h"
+#include "board.h"
 
 namespace nxo {
     constexpr int ODD_TEAM = 1;
     constexpr int EVEN_TEAM = 0;
-    inline std::vector<int> all_numbers_for(int team) {
+    std::vector<int> all_numbers_for(int team) {
         if (team == ODD_TEAM) {
             return { 1, 3, 5, 7, 9 };
         }
@@ -18,7 +21,7 @@ namespace nxo {
         }
     }
 
-    inline std::vector<int> remaining_numbers(const bgf::Board<int>& board, int team) {
+    std::vector<int> remaining_numbers(const bgf::Board<int>& board, int team) {
         std::vector<int> remaining = all_numbers_for(team);
         for (int r = 0; r < board.get_rows(); ++r)
             for (int c = 0; c < board.get_columns(); ++c)
