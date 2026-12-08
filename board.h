@@ -2,10 +2,9 @@
 #define BoardGame_Framework_h
 
 #include <vector>
-#include "Num_Move.h"
-#include "BoardGame_Framework.h"
 
-class Board {
+
+class Move {
 private:
     int x;
     int y;
@@ -15,7 +14,7 @@ private:
     int origin_y;
 
 public:
-   Move (int row, int col, int number) {
+    Move(int row, int col, int number) {
         x = row;
         y = col;
         symbol = number;
@@ -23,7 +22,7 @@ public:
         origin_x = -1;
         origin_y = -1;
 
-        Move(int row, int col, int number, int fromRow, int fromCol) {
+        Move(int row, int col, int number, int fromRow, int fromCol) { 
             x = row;
             y = col;
             symbol = number;
@@ -38,7 +37,8 @@ public:
             int get_origin_x() const { return origin_x; }
             int get_origin_y() const { return origin_y; }
 
-    }
+        }
+
 
 
         class board {
@@ -48,8 +48,8 @@ public:
                 virtual bool is_win(int player) const = 0;
                 virtual bool is_draw(int player) const = 0;
                 bool is_lose(int player) const {
-                    int other = (player == 1) ? 2 : 1;
-                    return is_win(other);
+                    int otherPlayer = (player == 1) ? 2 : 1;
+                    return is_win(otherPlayer);
                 }
                 virtual std::vector<Move> get_valid_moves(int player) const = 0;
                 virtual std::vector<std::vector<int>> get_display_matrix() const = 0;
@@ -57,4 +57,4 @@ public:
 
 };
 
-#endif // BOARD_H
+#endif BoardGame_Framework_h

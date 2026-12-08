@@ -127,7 +127,7 @@ class NumberBoard : public Board {
 
 
 		int main() {
-			Board* board = new NumericalBoard();
+			Board* board = new NumericalBoard(); 
 
 			cout << "--- Test 1: a win ---\n";
 			try_move(board, 1, 1, 5);
