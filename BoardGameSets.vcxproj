@@ -142,6 +142,7 @@
     <ClCompile Include="board.cpp" />
     <ClCompile Include="BoardGameSets.cpp" />
     <ClCompile Include="infiniteboard.cpp" />
+    <ClCompile Include="infinityPlayer.cpp" />
     <ClCompile Include="InfinityUI.cpp" />
     <ClCompile Include="move.cpp" />
     <ClCompile Include="NumericalUI.cpp" />
@@ -152,6 +153,7 @@
     <ClInclude Include="board.h" />
     <ClInclude Include="BoardGame_Framework.h" />
     <ClInclude Include="infiniteboard.h" />
+    <ClInclude Include="infinityPlayer.h" />
     <ClInclude Include="InfinityUI.h" />
     <ClInclude Include="Infinity_Move.h" />
     <ClInclude Include="NumericalUI.h" />
