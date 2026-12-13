@@ -1,4 +1,4 @@
-#include "BoardGame_FrameWork.h"
+#include "BoardGame_Framework_h"
 #include <iostream>
 #include <deque>
 #include <utility>
@@ -73,7 +73,7 @@ public:
 
     bool is_draw(int player) const override {
         (void)player;
-        return false;   // the game never ends in a draw
+        return false;   
     }
 
     vector<Move> get_valid_moves(int player) const override {

@@ -1,5 +1,5 @@
-#ifndef boardGame_FrameWork.h
-#define boardGame_FrameWork.h 
+#ifndef BoardGame_Framework_h
+#define BoardGame_Framework_h
 
 #include <vector> 
 
@@ -20,7 +20,7 @@ Move(int row, int col, int number) {
     symbol = number;
     has_origin = false;
     origin_x = -1;
-    origin_y = -2;
+    origin_y = -1;
 }
 Move(int row, int col, int number, int fromRow, int fromCol){
     x = row; 
@@ -42,15 +42,18 @@ int get_origin_y() const {return origin_y;}
 class Board {
 public:
     virtual ~Board() {}
+
     virtual bool update_board(const Move& move) = 0;
     virtual bool is_win(int player) const = 0;
     virtual bool is_draw(int player) const = 0;
-    bool is_lose(int player) const {
+    
+    virtual bool is_lose(int player) const {
         int otherPlayer = (player == 1) ? 2 : 1;
         return is_win(otherPlayer);
     }
     virtual std::vector<Move> get_valid_moves(int player) const = 0;
-    virtual std::vector<int> get_display_matrix() const = 0;
+
+    virtual std::vector<std::vector<int>> get_display_matrix() const = 0;
 };
 
-#endif //boardGame_FrameWork.h
+#endif //BoardGame_Framework_h
