@@ -3,6 +3,9 @@
 #include <iostream>
 #include <algorithm>
 #include <limits>
+#include <optional>
+#include <string>
+#include <utility>
 
 using namespace std;
 using namespace bgf;
@@ -23,8 +26,8 @@ bool FourByFourBoard::is_adjacent(int x1, int y1, int x2, int y2) const {
 bool FourByFourBoard::update_board(const Move<char>& move) {
     if (!move.has_origin()) return false;
 
-    int from_x = *move.get_from_x();
-    int from_y = *move.get_from_y();
+    int from_x = move.get_origin()->first;
+    int from_y = move.get_origin()->second;
     int to_x = move.get_x();
     int to_y = move.get_y();
     char symbol = move.get_symbol();
@@ -43,8 +46,8 @@ bool FourByFourBoard::update_board(const Move<char>& move) {
 bool FourByFourBoard::undo_move(const Move<char>& move) {
     if (!move.has_origin()) return false;
 
-    int from_x = *move.get_from_x();
-    int from_y = *move.get_from_y();
+    int from_x = move.get_origin()->first;
+    int from_y = move.get_origin()->second;
     int to_x = move.get_x();
     int to_y = move.get_y();
 

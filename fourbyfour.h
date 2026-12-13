@@ -7,6 +7,7 @@
 #include <random>
 #include <string>
 #include <vector>
+#include <utility>
 using namespace std;
 
 class FourByFourBoard : public bgf::Board<char> {
@@ -45,7 +46,7 @@ public:
     FourByFourUI();
 
     array<shared_ptr<bgf::Player<char>>, 2> setup_players() override;
-    optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };
 
        
