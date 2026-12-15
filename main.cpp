@@ -4,6 +4,7 @@
 #include "Misere_Game.h"
 #include "Diamond_Game.h"
 #include "fourbyfour.h"
+#include "Pyramid.h"
 #include "BoardGame_Framework.h" 
 using namespace bgf;
 using namespace std;
@@ -45,6 +46,13 @@ void playFourByFour() {
     game.run();
 }
 
+void playPyramid() {
+    auto board = make_shared<PyramidBoard>();
+    auto ui = make_shared<PyramidConsoleUI>();
+    bgf::GameEngine<char> game(board, ui->setup_players(), ui);
+    game.run();
+}
+
 // ===== Main menu =====
 
 int main() {
@@ -78,7 +86,7 @@ int main() {
         case 5: playMisere(); break;
         case 6: playDiamond(); break;
         case 7: playFourByFour(); break;
-        case 8:
+        case 8: playPyramid(); break;
             cout << "This game is not added yet.\n";
             break;
         default:
