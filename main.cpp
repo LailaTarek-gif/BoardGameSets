@@ -1,16 +1,25 @@
 // main.cpp
-#include "SUS_Game.h"
+#include "Misere_Game.h"
+#include "Diamond_Game.h"
+#include "BoardGame_Framework.h" 
+using namespace bgf;
+using namespace std;
 
 // ===== One function for each game =====
 
-void playSUS() {
-    auto board = make_shared<SUSBoard>();
-    auto ui = make_shared<SUSConsoleUI>(*board);
-    GameEngine<char> game(board, ui->setup_players(), ui);
+void playMisere() {
+    auto board = make_shared<MisereBoard>();
+    auto ui = make_shared<MisereConsoleUI>();
+    bgf::GameEngine<char> game(board, ui->setup_players(), ui);
     game.run();
 }
 
-
+void playDiamond() {
+    auto board = make_shared<DiamondBoard>();
+    auto ui = make_shared<DiamondConsoleUI>();
+    bgf::GameEngine<char> game(board, ui->setup_players(), ui);
+    game.run();
+}
 
 // ===== Main menu =====
 
@@ -38,8 +47,14 @@ int main() {
         if (choice == 0) break;
 
         switch (choice) {
-        case 1: playSUS(); break;
-        case 2: case 3: case 4: case 5: case 6: case 7: case 8:
+        case 1: 
+        case 2: 
+        case 3: 
+        case 4: 
+        case 5: playMisere(); break;
+        case 6: playDiamond(); break;
+        case 7: 
+        case 8:
             cout << "This game is not added yet.\n";
             break;
         default:

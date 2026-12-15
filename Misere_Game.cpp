@@ -81,6 +81,53 @@ std::vector<bgf::Move<char>> MisereBoard::get_valid_moves(char symbol) const {
 }
 
 
+// MisereMinimaxPlayer - tries every possible game and picks the best move
+
+MisereMinimaxPlayer::MisereMinimaxPlayer(std::string name, char symbol)
+    : bgf::Player<char>(name, symbol, bgf::PlayerType::AI) {
+}
+
+// 1 = the AI wins, -1 = the AI loses, 0 = draw
+int MisereMinimaxPlayer::minimax(MisereBoard& board, bool my_turn) const {
+    char other = (symbol == 'X') ? 'O' : 'X';
+    bgf::Player<char> opponent("", other, bgf::PlayerType::HUMAN);
+
+    // Misere: whoever makes three in a row loses
+    if (board.is_lose(*this)) return -1;
+    if (board.is_lose(opponent)) return 1;
+    if (board.is_draw(*this)) return 0;
+
+    int best = my_turn ? -2 : 2;
+    for (const auto& move : board.get_valid_moves(my_turn ? symbol : other)) {
+        board.update_board(move);
+        int value = minimax(board, !my_turn);
+        board.undo_move(move);
+
+        if (my_turn ? value > best : value < best) best = value;
+    }
+    return best;
+}
+
+std::optional<bgf::Move<char>> MisereMinimaxPlayer::choose_move() {
+    // Work on a copy so the real board never changes
+    MisereBoard copy = *static_cast<const MisereBoard*>(boardPtr);
+
+    std::optional<bgf::Move<char>> best_move;
+    int best = -2;
+
+    for (const auto& move : copy.get_valid_moves(symbol)) {
+        copy.update_board(move);
+        int value = minimax(copy, false);
+        copy.undo_move(move);
+
+        if (value > best) {
+            best = value;
+            best_move = move;
+        }
+    }
+    return best_move;
+}
+
 // MisereConsoleUI - creates the players and the x and y input from players
 
 MisereConsoleUI::MisereConsoleUI()
@@ -94,8 +141,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> MisereConsoleUI::setup_players
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
-        /*case bgf::PlayerType::AI:
-            return std::make_shared<XOMinimaxPlayer>(name, symbol); */
+        case bgf::PlayerType::AI:
+            return std::make_shared<MisereMinimaxPlayer>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
@@ -107,6 +154,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> MisereConsoleUI::setup_players
         create_player("Player O", 'O')
     };
 }
+
 std::optional<bgf::Move<char>> MisereConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
