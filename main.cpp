@@ -1,4 +1,6 @@
 // main.cpp
+#include "SUS_Game.h"
+#include "FourInARow.h"
 #include "Misere_Game.h"
 #include "Diamond_Game.h"
 #include "BoardGame_Framework.h" 
@@ -6,6 +8,20 @@ using namespace bgf;
 using namespace std;
 
 // ===== One function for each game =====
+
+void playSUS() {
+    auto board = make_shared<SUSBoard>();
+    auto ui = make_shared<SUSConsoleUI>(*board);
+    bgf::GameEngine<char> game(board, ui->setup_players(), ui);
+    game.run();
+}
+
+void playFourInARow() {
+    auto board = make_shared<FourBoard>();
+    auto ui = make_shared<FourConsoleUI>();
+    bgf::GameEngine<char> game(board, ui->setup_players(), ui);
+    game.run();
+}
 
 void playMisere() {
     auto board = make_shared<MisereBoard>();
@@ -47,8 +63,8 @@ int main() {
         if (choice == 0) break;
 
         switch (choice) {
-        case 1: 
-        case 2: 
+        case 1: playSUS(); break;
+        case 2: playFourInARow(); break;
         case 3: 
         case 4: 
         case 5: playMisere(); break;
