@@ -6,6 +6,7 @@
 #include "fourbyfour.h"
 #include "Pyramid.h"
 #include "Numerical_Game.h"
+#include "Infinity_Game.h"
 #include "BoardGame_Framework.h" 
 using namespace bgf;
 using namespace std;
@@ -61,6 +62,13 @@ void playNumerical() {
     game.run();
 }
 
+void playInfinity() {
+    auto board = make_shared<InfinityBoard>();
+    auto ui = make_shared<InfinityUI>();
+    GameEngine<char> game(board, ui->setup_players(), ui);
+    game.run();
+}
+
 // ===== Main menu =====
 
 int main() {
@@ -74,6 +82,8 @@ int main() {
              << "6. Diamond Tic-Tac-Toe\n"
              << "7. 4x4 Tic-Tac-Toe\n"
              << "8. Pyramid Tic-Tac-Toe\n"
+             << "9. Numerical Tic-Tac-Toe\n"
+             << "11. Infinity Tic-Tac-Toe\n" 
              << "0. Exit\n> ";
 
         int choice;
@@ -96,6 +106,7 @@ int main() {
         case 7: playFourByFour(); break;
         case 8: playPyramid(); break;
         case 9: playNumerical(); break;
+        case 11: playInfinity(); break;
             cout << "This game is not added yet.\n";
             break;
         default:
