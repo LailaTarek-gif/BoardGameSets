@@ -3,6 +3,7 @@
 #include "FourInARow.h"
 #include "Misere_Game.h"
 #include "Diamond_Game.h"
+#include "fourbyfour.h"
 #include "BoardGame_Framework.h" 
 using namespace bgf;
 using namespace std;
@@ -33,6 +34,13 @@ void playMisere() {
 void playDiamond() {
     auto board = make_shared<DiamondBoard>();
     auto ui = make_shared<DiamondConsoleUI>();
+    bgf::GameEngine<char> game(board, ui->setup_players(), ui);
+    game.run();
+}
+
+void playFourByFour() {
+    auto board = make_shared<FourByFourBoard>();
+    auto ui = make_shared<FourByFourUI>();
     bgf::GameEngine<char> game(board, ui->setup_players(), ui);
     game.run();
 }
@@ -69,7 +77,7 @@ int main() {
         case 4: 
         case 5: playMisere(); break;
         case 6: playDiamond(); break;
-        case 7: 
+        case 7: playFourByFour(); break;
         case 8:
             cout << "This game is not added yet.\n";
             break;
