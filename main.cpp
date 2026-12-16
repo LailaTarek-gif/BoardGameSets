@@ -7,6 +7,7 @@
 #include "Pyramid.h"
 #include "Numerical_Game.h"
 #include "Infinity_Game.h"
+#include "Memory_Game.h"
 #include "BoardGame_Framework.h" 
 using namespace bgf;
 using namespace std;
@@ -76,14 +77,13 @@ int main() {
         cout << "\n===== Board Games =====\n"
              << "1. SUS\n"
              << "2. Four-in-a-row\n"
-             << "3. 5x5 Tic-Tac-Toe\n"
-             << "4. Word Tic-Tac-Toe\n"
              << "5. Misere Tic-Tac-Toe\n"
              << "6. Diamond Tic-Tac-Toe\n"
              << "7. 4x4 Tic-Tac-Toe\n"
              << "8. Pyramid Tic-Tac-Toe\n"
              << "9. Numerical Tic-Tac-Toe\n"
              << "11. Infinity Tic-Tac-Toe\n" 
+             << "13. Memory Tic-Tac-Toe\n"
              << "0. Exit\n> ";
 
         int choice;
@@ -98,15 +98,14 @@ int main() {
 
         switch (choice) {
         case 1: playSUS(); break;
-        case 2: playFourInARow(); break;
-        case 3: 
-        case 4: 
+        case 2: playFourInARow(); break; 
         case 5: playMisere(); break;
         case 6: playDiamond(); break;
         case 7: playFourByFour(); break;
         case 8: playPyramid(); break;
         case 9: playNumerical(); break;
         case 11: playInfinity(); break;
+        case 13:          
             cout << "This game is not added yet.\n";
             break;
         default:
