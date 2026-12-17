@@ -120,77 +120,71 @@ namespace bgf {
     }
 
 
-    class PyramidAIPlayer : public Player<char> {
-    private:
-        char opponent_symbol;
+    // ===== PyramidAIPlayer (is declared in Pyramid.h) =====
 
-        int minimax(PyramidBoard& sim_board, int depth, bool is_maximizing) const {
-            Player<char> ai_view("AI", this->symbol, PlayerType::AI);
-            Player<char> opp_view("Opp", opponent_symbol, PlayerType::HUMAN);
+    PyramidAIPlayer::PyramidAIPlayer(std::string name, char symbol, char opponent)
+        : Player<char>(std::move(name), symbol, PlayerType::AI),
+          opponent_symbol(opponent) {
+    }
 
-            if (sim_board.is_win(ai_view)) return 100 - depth;
-            if (sim_board.is_win(opp_view)) return depth - 100;
-            if (sim_board.is_draw(ai_view)) return 0;
+    int PyramidAIPlayer::minimax(PyramidBoard& sim_board, int depth, bool is_maximizing) const {
+        Player<char> ai_view("AI", this->symbol, PlayerType::AI);
+        Player<char> opp_view("Opp", opponent_symbol, PlayerType::HUMAN);
 
-            char turn_sym = is_maximizing ? this->symbol : opponent_symbol;
-            auto moves = sim_board.get_valid_moves(turn_sym);
-            if (moves.empty()) return 0;
+        if (sim_board.is_win(ai_view)) return 100 - depth;
+        if (sim_board.is_win(opp_view)) return depth - 100;
+        if (sim_board.is_draw(ai_view)) return 0;
 
-            if (is_maximizing) {
-                int best = std::numeric_limits<int>::min();
-                for (const auto& move : moves) {
-                    sim_board.update_board(move);
-                    best = std::max(best, minimax(sim_board, depth + 1, false));
-                    sim_board.undo_move(move);
-                }
-                return best;
-            }
+        char turn_sym = is_maximizing ? this->symbol : opponent_symbol;
+        auto moves = sim_board.get_valid_moves(turn_sym);
+        if (moves.empty()) return 0;
 
-            int best = std::numeric_limits<int>::max();
+        if (is_maximizing) {
+            int best = std::numeric_limits<int>::min();
             for (const auto& move : moves) {
                 sim_board.update_board(move);
-                best = std::min(best, minimax(sim_board, depth + 1, true));
+                best = std::max(best, minimax(sim_board, depth + 1, false));
                 sim_board.undo_move(move);
             }
             return best;
         }
 
-    public:
-        PyramidAIPlayer(std::string name, char symbol, char opponent)
-            : Player<char>(std::move(name), symbol, PlayerType::AI),
-              opponent_symbol(opponent) {
+        int best = std::numeric_limits<int>::max();
+        for (const auto& move : moves) {
+            sim_board.update_board(move);
+            best = std::min(best, minimax(sim_board, depth + 1, true));
+            sim_board.undo_move(move);
         }
+        return best;
+    }
 
-        std::optional<Move<char>> choose_move() override {
-            const Board<char>* base_ptr = this->get_board_ptr();
-            const auto* pyr_ptr = dynamic_cast<const PyramidBoard*>(base_ptr);
-            if (!pyr_ptr) return std::nullopt;
+    std::optional<Move<char>> PyramidAIPlayer::choose_move() {
+        const Board<char>* base_ptr = this->get_board_ptr();
+        const auto* pyr_ptr = dynamic_cast<const PyramidBoard*>(base_ptr);
+        if (!pyr_ptr) return std::nullopt;
 
-            auto cloned_unique = pyr_ptr->clone();
-            auto* sim_ptr = dynamic_cast<PyramidBoard*>(cloned_unique.get());
-            if (!sim_ptr) return std::nullopt;
+        auto cloned_unique = pyr_ptr->clone();
+        auto* sim_ptr = dynamic_cast<PyramidBoard*>(cloned_unique.get());
+        if (!sim_ptr) return std::nullopt;
 
-            auto moves = sim_ptr->get_valid_moves(this->symbol);
-            if (moves.empty()) return std::nullopt;
+        auto moves = sim_ptr->get_valid_moves(this->symbol);
+        if (moves.empty()) return std::nullopt;
 
-            int best_score = std::numeric_limits<int>::min();
-            Move<char> best_move = moves.front();
+        int best_score = std::numeric_limits<int>::min();
+        Move<char> best_move = moves.front();
 
-            for (const auto& move : moves) {
-                sim_ptr->update_board(move);
-                int score = minimax(*sim_ptr, 1, false);
-                sim_ptr->undo_move(move);
+        for (const auto& move : moves) {
+            sim_ptr->update_board(move);
+            int score = minimax(*sim_ptr, 1, false);
+            sim_ptr->undo_move(move);
 
-                if (score > best_score) {
-                    best_score = score;
-                    best_move = move;
-                }
+            if (score > best_score) {
+                best_score = score;
+                best_move = move;
             }
-
-            return best_move;
         }
-    };
- 
+        return best_move;
+    }
 
     PyramidConsoleUI::PyramidConsoleUI(int width)
         : ConsoleUI<char>(width) {

@@ -213,6 +213,7 @@ optional<Move<char>> FourByFourUI::get_human_move(const Player<char>& player) {
     return Move<char>(ty, tx, player.get_symbol(), fy, fx);
 }
 
+#ifdef STANDALONE
 int main() {
     cout << "=== 4 x 4 Tic-Tac-Toe ===\n"
          << "Slide a token one step (up/down/left/right) to an empty square.\n"
@@ -227,5 +228,5 @@ int main() {
 
     return 0;
 }
-
+#endif
 

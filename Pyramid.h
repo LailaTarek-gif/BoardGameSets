@@ -1,3 +1,4 @@
+#pragma once
 #include "BoardGame_Framework.h"
 namespace bgf {
 
@@ -27,7 +28,7 @@ class PyramidAIPlayer : public Player<char>{
     private:
     char opponent_symbol;
 
-    int miniamx(PyramidBoard& sim_board, int depth, bool is_maximizing) const;
+    int minimax(PyramidBoard& sim_board, int depth, bool is_maximizing) const;
 
    public:
         ~PyramidAIPlayer() override = default;
@@ -46,4 +47,4 @@ class PyramidConsoleUI : public ConsoleUI<char> {
     std::optional<Move<char>> get_human_move(const Player<char>& player) override;
     };
 
-}; // namespace bgf
+} // namespace bgf

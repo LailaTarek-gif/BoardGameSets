@@ -7,7 +7,7 @@
 #include "Pyramid.h"
 #include "Numerical_Game.h"
 #include "Infinity_Game.h"
-#include "Memory_Game.h"
+// #include "Memory_Game.h"
 #include "BoardGame_Framework.h" 
 using namespace bgf;
 using namespace std;
