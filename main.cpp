@@ -7,12 +7,12 @@
 #include "Pyramid.h"
 #include "Numerical_Game.h"
 #include "Infinity_Game.h"
-// #include "Memory_Game.h"
+#include "Memory_Game.h"
 #include "BoardGame_Framework.h" 
 using namespace bgf;
 using namespace std;
 
-// ===== One function for each game =====
+// ===== functions =====
 
 void playSUS() {
     auto board = make_shared<SUSBoard>();
@@ -70,6 +70,14 @@ void playInfinity() {
     game.run();
 }
 
+void playMemory() {
+    auto board = make_shared<MemoryTicTacToeBoard>();
+    auto ui = make_shared<MemoryUI>();
+    auto players = ui->setup_players();
+    GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 // ===== Main menu =====
 
 int main() {
@@ -105,7 +113,7 @@ int main() {
         case 8: playPyramid(); break;
         case 9: playNumerical(); break;
         case 11: playInfinity(); break;
-        case 13:          
+        case 13: playMemory(); break; 
             cout << "This game is not added yet.\n";
             break;
         default:
