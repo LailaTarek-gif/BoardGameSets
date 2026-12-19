@@ -16,7 +16,6 @@ int NumericalBoard::player_of(int number) {
     return (number % 2 == 1) ? 1 : 2;
 }
 
-// True if any complete row/column/diagonal sums to 15
 bool NumericalBoard::has_line_15() const {
     auto full15 = [](int a, int b, int c) {
         return a != 0 && b != 0 && c != 0 && (a + b + c == 15);
@@ -100,53 +99,6 @@ vector<Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
     return moves;
 }
 
-// ==================== NumericalMinimaxPlayer ====================
-
-NumericalMinimaxPlayer::NumericalMinimaxPlayer(string name, int symbol)
-    : Player<int>(move(name), symbol, PlayerType::AI) {
-}
-
-// Looks a few moves ahead. Win = positive, loss = negative, anything else = 0
-int NumericalMinimaxPlayer::minimax(NumericalBoard& board, int depth, bool my_turn) const {
-    int other = (symbol == 1) ? 2 : 1;
-
-    // A faster win (more depth left) is better
-    if (board.is_win(symbol)) return 100 + depth;
-    if (board.is_win(other)) return -100 - depth;
-    if (depth == 0 || board.is_draw(symbol)) return 0;
-
-    int best = my_turn ? -1000 : 1000;
-
-    for (const auto& move : board.get_valid_moves(my_turn ? symbol : other)) {
-        board.update_board(move);
-        int value = minimax(board, depth - 1, !my_turn);
-        board.undo_move(move);
-
-        if (my_turn ? value > best : value < best) best = value;
-    }
-    return best;
-}
-
-optional<Move<int>> NumericalMinimaxPlayer::choose_move() {
-    // Work on a copy so the real board never changes
-    NumericalBoard copy = *static_cast<const NumericalBoard*>(boardPtr);
-
-    optional<Move<int>> best_move;
-    int best = -1000;
-
-    for (const auto& move : copy.get_valid_moves(symbol)) {
-        copy.update_board(move);
-        int value = minimax(copy, 3, false);   // look 4 moves ahead in total
-        copy.undo_move(move);
-
-        if (value > best) {
-            best = value;
-            best_move = move;
-        }
-    }
-    return best_move;
-}
-
 // ==================== NumericalUI ====================
 
 NumericalUI::NumericalUI()
@@ -188,7 +140,6 @@ array<shared_ptr<Player<int>>, 2> NumericalUI::setup_players() {
         return make_shared<Player<int>>(name, symbol, PlayerType::HUMAN);
     };
 
-    // symbol 1 = odd numbers, symbol 2 = even numbers
     auto first = create_player("Player 1 (odd)", 1);
     auto second = create_player("Player 2 (even)", 2);
     return { first, second };
