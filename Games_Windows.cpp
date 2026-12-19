@@ -236,7 +236,7 @@ void AppStartGame(HWND hwnd, GameType type, bool vsComputer) {
         break;
     case GT_INFINITY:
         AppBeginChar(std::make_shared<InfinityBoard>(), human("Player X", 'X'),
-            second(std::make_shared<InfinityMinimaxPlayer>("Computer", 'O'), "Player O", 'O'));
+            second(std::make_shared<bgf::RandomPlayer<char>>("Computer", 'O'), "Player O", 'O'));
         break;
     case GT_MEMORY:
         // Memory has no smart AI, so the computer plays randomly
@@ -248,7 +248,7 @@ void AppStartGame(HWND hwnd, GameType type, bool vsComputer) {
         auto p1 = std::make_shared<bgf::Player<int>>("Player 1 (odd)", 1, bgf::PlayerType::HUMAN);
         std::shared_ptr<bgf::Player<int>> p2;
         if (vsComputer)
-            p2 = std::make_shared<NumericalMinimaxPlayer>("Computer (even)", 2);
+            p2 = std::make_shared<bgf::RandomPlayer<int>>("Computer (even)", 2);
         else
             p2 = std::make_shared<bgf::Player<int>>("Player 2 (even)", 2, bgf::PlayerType::HUMAN);
 
