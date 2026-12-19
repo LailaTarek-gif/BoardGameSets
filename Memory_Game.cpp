@@ -110,7 +110,6 @@ MemoryUI::MemoryUI()
 }
 
 array<shared_ptr<Player<char>>, 2> MemoryUI::setup_players() {
-    // Builds one player: asks for a name and a type (Human or Random computer)
     auto create_player = [this](const string& label, char symbol) -> shared_ptr<Player<char>> {
         string name = prompt_player_name(label);
 
