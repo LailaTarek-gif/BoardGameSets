@@ -1,6 +1,7 @@
 #include "Memory_Game.h"
 #include <iostream>
 #include <limits>
+#include <cstdlib>
 
 // ==================== MemoryTicTacToeBoard ====================
 
@@ -141,11 +142,11 @@ optional<Move<char>> MemoryUI::get_human_move(const Player<char>& player) {
               << "), enter row and column (0 to 2): ";
 
     while (!(cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
+        if (cin.eof()) exit(0);
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "Invalid input. Please enter two numbers between 0 and 2: ";
     }
 
-    // The board rejects a move on an occupied (hidden) cell, and the engine asks again
     return Move<char>(x, y, player.get_symbol());
 }
