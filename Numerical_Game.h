@@ -9,9 +9,7 @@ using namespace bgf;
 #include <string>
 #include <vector>
 
-// Numerical Tic-Tac-Toe: player 1 uses the odd numbers (1,3,5,7,9),
-// player 2 uses the even numbers (2,4,6,8). Each number is used once.
-// Whoever completes a row, column or diagonal that adds up to 15 wins.
+
 class NumericalBoard : public Board<int> {
 private:
     bool used[10];
@@ -30,7 +28,6 @@ public:
     bool is_lose(const Player<int>& player) const override;
     bool is_draw(const Player<int>& player) const override;
 
-    // Same checks using just the player number (1 or 2), used by the AI
     bool is_win(int player) const;
     bool is_draw(int player) const;
 
@@ -38,18 +35,6 @@ public:
     vector<Move<int>> get_valid_moves(int symbol) const override;
 };
 
-// Smart AI (Minimax with limited depth)
-class NumericalMinimaxPlayer : public Player<int> {
-private:
-    int minimax(NumericalBoard& board, int depth, bool my_turn) const;
-
-public:
-    NumericalMinimaxPlayer(string name, int symbol);
-
-    optional<Move<int>> choose_move() override;
-};
-
-// Console input and output
 class NumericalUI : public ConsoleUI<int> {
 public:
     NumericalUI();
