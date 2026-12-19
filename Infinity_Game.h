@@ -31,19 +31,7 @@ public:
     char get_winner() const { return winner; }
 };
 
-// Smart AI (Minimax with limited depth, the game never ends so it can't see everything)
-class InfinityMinimaxPlayer : public Player<char> {
-private:
-    int minimax(const InfinityBoard& board, int depth, bool my_turn) const;
 
-public:
-    InfinityMinimaxPlayer(string name, char symbol)
-        : Player<char>(name, symbol, PlayerType::AI) {}
-
-    optional<Move<char>> choose_move() override;
-};
-
-// Console input
 class InfinityUI : public ConsoleUI<char> {
 public:
     InfinityUI();
