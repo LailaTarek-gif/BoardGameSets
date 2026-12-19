@@ -56,48 +56,6 @@ vector<Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
-// ==================== InfinityMinimaxPlayer ====================
-
-// Marks disappear, so instead of undo we try each move on a new copy of the board
-int InfinityMinimaxPlayer::minimax(const InfinityBoard& board, int depth, bool my_turn) const {
-    char other = (symbol == 'X') ? 'O' : 'X';
-
-    // A faster win (more depth left) is better
-    if (board.get_winner() == symbol) return 100 + depth;
-    if (board.get_winner() == other) return -100 - depth;
-    if (depth == 0) return 0;
-
-    int best = my_turn ? -1000 : 1000;
-
-    for (const auto& move : board.get_valid_moves(my_turn ? symbol : other)) {
-        InfinityBoard next = board;
-        next.update_board(move);
-        int value = minimax(next, depth - 1, !my_turn);
-
-        if (my_turn ? value > best : value < best) best = value;
-    }
-    return best;
-}
-
-optional<Move<char>> InfinityMinimaxPlayer::choose_move() {
-    const InfinityBoard& real = *static_cast<const InfinityBoard*>(boardPtr);
-
-    optional<Move<char>> best_move;
-    int best = -1000;
-
-    for (const auto& move : real.get_valid_moves(symbol)) {
-        InfinityBoard next = real;
-        next.update_board(move);
-        int value = minimax(next, 5, false);   // look 6 moves ahead in total
-
-        if (value > best) {
-            best = value;
-            best_move = move;
-        }
-    }
-    return best_move;
-}
-
 // ==================== InfinityUI ====================
 
 InfinityUI::InfinityUI()
